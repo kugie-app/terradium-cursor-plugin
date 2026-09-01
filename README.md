@@ -20,7 +20,8 @@ and this README). There is no product source to build or run.
 ```
 .cursor-plugin/plugin.json   manifest and the token variable
 mcp.json                     the connection to the hosted server
-skills/terradium-visibility  how an agent should drive the tools
+skills/terradium-visibility  measuring and closing AI-answer gaps
+skills/terradium-content-plan how an agent builds and runs a calendar
 assets/logo.svg              listing logo
 ```
 
@@ -48,19 +49,28 @@ Two things worth knowing about the token:
 
 ## What the agent can do
 
-Read: `get_setup`, `get_geo_health`, `get_overview`, `get_ranking`,
+**Measure.** Where the project stands in AI answers, and where it does not:
+`get_setup`, `get_geo_health`, `get_overview`, `get_ranking`,
 `get_head_to_head`, `compare_windows`, `list_gaps`, `list_actions`,
-`list_prompts`, `list_competitors`, `list_sources`, `list_answers`,
-`list_posts`, `get_post`, `list_sessions`, `get_quota`.
+`list_sources`, `list_answers`.
 
-Write: `create_prompts`, `update_prompts`, `archive_prompts`,
-`create_competitors`, `set_visibility_settings`, `run_sample`,
-`generate_draft`, `generate_for_gap`, `publish_now`, `update_post`,
-`dispatch_build`.
+**Track.** The questions and competitors being sampled: `list_prompts`,
+`create_prompts`, `update_prompts`, `archive_prompts`, `list_competitors`,
+`create_competitors`, `set_visibility_settings`, `run_sample`.
 
-Some writes spend money or change what goes live (`run_sample`, the generate
-tools, `publish_now`, `set_visibility_settings`, `set_review_window`). The
-bundled skill tells the agent to confirm those with you first.
+**Plan.** Keyword research through Terradium's own provider, and the editorial
+calendar it feeds: `start_keyword_job`, `get_keyword_job`,
+`plan_from_keyword_job`, `list_plans`, `get_plan`, `create_plan`,
+`add_plan_items`, `list_plan_items`, `set_plan_status`.
+
+**Write and publish.** `generate_draft`, `generate_for_gap`,
+`generate_plan_item`, `list_sessions`, `list_posts`, `get_post`, `update_post`,
+`publish_now`, `dispatch_build`, `get_quota`.
+
+Some of these spend money or change what goes live (`run_sample`,
+`start_keyword_job`, the generate tools, `publish_now`,
+`set_visibility_settings`, `set_review_window`). The bundled skills tell the
+agent to confirm those with you first.
 
 ## Test it locally before submitting a change
 
