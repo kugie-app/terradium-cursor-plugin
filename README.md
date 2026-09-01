@@ -72,15 +72,30 @@ Some of these spend money or change what goes live (`run_sample`,
 `set_visibility_settings`, `set_review_window`). The bundled skills tell the
 agent to confirm those with you first.
 
-## Test it locally before submitting a change
+## Test the connection locally
 
-```bash
-ln -s /path/to/terradium-cursor-plugin ~/.cursor/plugins/local/terradium
+Cursor has no documented way to side-load a plugin from disk, so test the MCP
+server directly instead. In any project folder, create `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "terradium": {
+      "url": "https://api.terradium.io/api/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer td_mcp_your_token_here"
+      }
+    }
+  }
+}
 ```
 
-Reload the Cursor window. The Terradium connector appears in Plugins and asks
-for `TERRADIUM_MCP_TOKEN` only. Paste a real token, then ask the agent to call
-`get_setup` and `get_geo_health`. Both should answer without any browser sign in.
+Open that folder in Cursor and look under Settings, MCPs. Ask the agent to call
+`get_setup` and `get_geo_health`. Both should answer with no browser sign in.
+
+That file holds a real token, so keep it out of version control (add
+`.cursor/mcp.json` to your `.gitignore`). The published plugin never does this:
+Cursor stores the token for you and substitutes it into the header.
 
 ## Publishing an update
 
