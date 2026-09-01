@@ -1,0 +1,35 @@
+{
+  "name": "terradium",
+  "version": "1.0.0",
+  "description": "Operate one Terradium project from your agent. Check GEO readiness, manage the questions AI answer engines are sampled on, read the citation scoreboard and share of voice, find the gaps worth writing for, generate an article, and publish it.",
+  "author": {
+    "name": "Terradium",
+    "email": "company@kugie.app"
+  },
+  "homepage": "https://terradium.io",
+  "repository": "https://github.com/kugie-app/terradium-cursor-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "geo",
+    "ai-visibility",
+    "seo",
+    "content",
+    "terradium"
+  ],
+  "skills": "skills/",
+  "mcpServers": "mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "TERRADIUM_MCP_TOKEN": {
+        "type": "string",
+        "title": "Terradium MCP token",
+        "description": "Project-scoped token from the Terradium dashboard (Projects, open a project, Agent (MCP) tab). Starts with td_mcp_ and is shown once."
+      }
+    },
+    "required": [
+      "TERRADIUM_MCP_TOKEN"
+    ]
+  }
+}
