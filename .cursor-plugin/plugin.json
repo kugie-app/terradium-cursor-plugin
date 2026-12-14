@@ -1,7 +1,7 @@
 {
   "name": "terradium",
-  "version": "1.0.0",
-  "description": "Operate one Terradium project from your agent. Check GEO readiness, manage the questions AI answer engines are sampled on, read the citation scoreboard and share of voice, find the gaps worth writing for, generate an article, and publish it.",
+  "version": "2.0.0",
+  "description": "Autopilot blog posting for your agent. Plan a content calendar from keyword research, write each article, and publish it, across every Terradium project on your account. Pay as you go: $0.50 an article, with $2 of free credit to start. Also tracks how your site shows up in AI answers.",
   "author": {
     "name": "Terradium",
     "email": "company@kugie.app"
@@ -11,25 +11,14 @@
   "license": "MIT",
   "logo": "assets/logo.svg",
   "keywords": [
+    "blog",
+    "autopilot",
+    "content",
+    "seo",
     "geo",
     "ai-visibility",
-    "seo",
-    "content",
     "terradium"
   ],
   "skills": "skills/",
-  "mcpServers": "mcp.json",
-  "variables": {
-    "type": "object",
-    "properties": {
-      "TERRADIUM_MCP_TOKEN": {
-        "type": "string",
-        "title": "Terradium MCP token",
-        "description": "Project-scoped token from the Terradium dashboard (Projects, open a project, Agent (MCP) tab). Starts with td_mcp_ and is shown once."
-      }
-    },
-    "required": [
-      "TERRADIUM_MCP_TOKEN"
-    ]
-  }
+  "mcpServers": "mcp.json"
 }

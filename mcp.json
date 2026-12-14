@@ -1,10 +1,7 @@
 {
   "mcpServers": {
     "terradium": {
-      "url": "https://api.terradium.io/api/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${TERRADIUM_MCP_TOKEN}"
-      }
+      "url": "https://mcp.terradium.io"
     }
   }
 }
