@@ -19,7 +19,7 @@ publishes on the calendar's dates without anyone asking.
    `project_required`.
 2. `get_wallet` (or `get_prices`). Terradium is pay as you go: a prepaid balance
    and a price per action, with $2 of credit on a new account. An article is
-   about $0.50 with its featured image, and keyword research about $0.15. Read
+   about $0.50, and keyword research about $0.15. Read
    the real numbers from `get_prices` rather than quoting these.
 
 Every paid tool takes `dryRun: true`, which returns the price and checks the

@@ -38,7 +38,7 @@ Pay as you go from a prepaid balance, with no subscription:
 
 | Action | Price |
 | --- | --- |
-| Article, featured image included | $0.50 |
+| Article | $0.50 |
 | Keyword research job | $0.15 |
 | One AI answer checked | from $0.015 |
 
