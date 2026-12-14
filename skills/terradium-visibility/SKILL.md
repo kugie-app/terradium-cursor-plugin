@@ -10,8 +10,10 @@ records which domains those answers cite. The loop is: see where the project is
 not cited, write the article that earns the citation, publish it, then measure
 whether the citation rate moved.
 
-The token is the scope. One token is one project, so no tool takes a project id.
-If the user talks about two projects, they need two tokens.
+One sign-in reaches every project on the account. Call `list_projects` first,
+confirm the project with the user, and pass its id as `projectId` to every call.
+If the result says `"locked": true`, the key is tied to one project: leave
+`projectId` out.
 
 ## Read these first
 
@@ -42,12 +44,15 @@ There is no sentiment score. Nothing samples one. Do not invent it.
 Ask the user first, every time, for anything that spends money, changes the
 schedule, or changes what goes live:
 
-* `run_sample` spends the billing period's sample-run allowance.
-* `generate_draft` and `generate_for_gap` each consume one generation from the
-  quota. Check `get_quota` before promising one.
+* `run_sample` charges the wallet per AI answer collected. Pass `dryRun: true`
+  to quote the price first.
+* `generate_draft` and `generate_for_gap` each charge one article (see
+  `get_prices`). Check `get_wallet` before promising one.
 * `set_visibility_settings` is a cost dial. Cadence times questions times
-  engines times runs per prompt is how many paid engine calls happen per cycle.
-* `publish_now` puts an article on the customer's live site.
+  engines times runs per prompt is how many paid answers are collected per
+  cycle.
+* `publish_now` puts an article on the customer's live site. Get the article's
+  `contentId` from `list_sessions`.
 * `set_review_window` changes when finished articles auto-publish. 0 disables it.
 * `set_brand_profile` writes the whole profile, so an omitted field is cleared.
   Read it first when changing one thing.
@@ -95,3 +100,6 @@ instead of publishing a second version.
 * `get_brand_profile` decides the language and country answers are sampled in.
   Every field can be empty, which means deployment defaults. Read it before
   assuming a project is sampled in English.
+
+See also the `terradium-autopilot` skill, which plans, writes and publishes a
+whole calendar of articles.
